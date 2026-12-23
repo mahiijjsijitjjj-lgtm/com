@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="th" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="AUREX Hub — สคริปต์และชุมชนสำหรับผู้ใช้" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUREX Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--fg:#fff;--mut:#8c8c8c;--line:#262626;--card:#0b0b0b;--inv:#000;--glow:rgba(255,255,255,.16);
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme="light"]{--bg:#fff;--fg:#000;--mut:#6b6b6b;--line:#dcdcdc;--card:#f6f6f6;--inv:#fff;--glow:rgba(0,0,0,.1);color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fff;--fg:#000;--mut:#6b6b6b;--line:#dcdcdc;--card:#f6f6f6;--inv:#fff;--glow:rgba(0,0,0,.1);color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.7 "Anuphan","Noto Sans Thai",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:inherit}:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;white-space:nowrap}
+.brand .mk{width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--inv);display:grid;place-items:center}
+.brand svg{width:18px;height:18px}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:7px 15px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:.9rem;white-space:nowrap;transition:.2s}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-current="page"]{background:var(--fg);color:var(--inv);font-weight:600}
+.tbtn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer;font-size:1rem}
+.page{display:none;padding:48px 0 72px}.page.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;min-height:520px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mut);max-width:32ch;margin:16px 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:inherit;font-weight:600;font-size:.92rem;padding:10px 22px;border-radius:99px;border:1px solid var(--fg);background:none;color:var(--fg);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .15s}
+.btn.pri{background:var(--fg);color:var(--inv)}.btn:active{transform:scale(.96)}
+.logo{position:relative;aspect-ratio:1;width:100%;max-width:470px;margin:0 auto;animation:float 7s ease-in-out infinite}
+.logo::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 68%);animation:pulse 4.5s ease-in-out infinite}
+.logo img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 22px rgba(255,255,255,.35))}
+.sp{position:absolute;width:22px;height:22px;margin:-11px;color:var(--fg);animation:tw 3.2s ease-in-out infinite}
+.sp svg{width:100%;height:100%;display:block}
+@keyframes float{50%{transform:translateY(-12px) rotate(.6deg)}}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.6}}
+@keyframes tw{0%,100%{transform:scale(.2) rotate(0);opacity:0}45%,55%{transform:scale(1.2) rotate(45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.logo,.logo::before,.sp,.page.on{animation:none}.sp{opacity:.8}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;margin-top:20px;overflow:hidden}
+.stats div{padding:20px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font-size:2rem;font-weight:800;line-height:1.2}.stats span{color:var(--mut);font-size:.85rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+h2{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}.sub{color:var(--mut);font-size:.92rem}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.card:hover{border-color:var(--fg)}.card h3{font-size:1.05rem}.card p{color:var(--mut);font-size:.9rem;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:40px 20px;text-align:center;color:var(--mut)}
+.code{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-bottom:44px}
+.code-h{display:flex;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font:.78rem "JetBrains Mono",monospace;color:var(--mut)}
+.code-h i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid var(--mut);margin-right:5px}
+pre{padding:20px 16px;overflow-x:auto;font:.86rem/1.7 "JetBrains Mono",ui-monospace,monospace}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{padding:5px 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:.86rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--fg);color:var(--inv);border-color:var(--fg)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.row b{font-weight:600}.row span{color:var(--mut);font-size:.84rem}
+.row a{grid-row:1/3;grid-column:2;font-size:.86rem;padding:6px 15px;border:1px solid var(--line);border-radius:99px;text-decoration:none}.row a:hover{border-color:var(--fg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--fg)}.dot.off{background:none;border:1px solid var(--mut)}
+.tl{border-left:1px solid var(--line);margin-left:6px}
+.tl div{position:relative;padding:0 0 28px 24px}.tl div::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--fg)}
+.tl b{display:block}.tl span{color:var(--mut);font-size:.82rem}.tl p{color:var(--mut);font-size:.92rem;margin-top:4px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:.85rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--fg);color:var(--inv);padding:9px 20px;border-radius:99px;font-size:.88rem;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;min-height:0}.hero p{margin-inline:auto}.cta{justify-content:center}.logo{order:-1;max-width:340px}.brand span{display:none}}
+
+body{background:var(--bg)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.neb{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.neb i{position:absolute;border-radius:50%;filter:blur(90px);background:radial-gradient(circle,rgba(255,255,255,.13),transparent 65%);animation:drift 40s ease-in-out infinite alternate}
+.neb i:nth-child(1){width:60vw;height:60vw;left:-15vw;top:-10vw}
+.neb i:nth-child(2){width:50vw;height:50vw;right:-12vw;top:30vh;animation-delay:-14s;opacity:.7}
+.neb i:nth-child(3){width:40vw;height:40vw;left:25vw;bottom:-20vw;animation-delay:-26s;opacity:.5}
+:root[data-theme="light"] .neb i{background:radial-gradient(circle,rgba(0,0,0,.08),transparent 65%)}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2)}}
+.top{background:transparent;border:0;backdrop-filter:none;top:calc(env(safe-area-inset-top,0px) + 10px)}
+body::before{display:none}
+.bar{height:56px;padding:0 10px 0 16px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card,.code,.stats{background:color-mix(in srgb,var(--card) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.page{padding-top:56px}
+.planet{position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.planet .orb{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);animation:spin 60s linear infinite}
+.planet .orb.b{inset:9%;border-style:dashed;animation-duration:90s;animation-direction:reverse}
+.planet .orb u{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#777 60%,#222);box-shadow:0 0 14px var(--glow)}
+.planet .orb.b u{width:8px;height:8px;margin-left:-4px;top:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moon{position:absolute;right:-6%;top:-8%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff,#9a9a9a 38%,#2b2b2b 78%,#000);box-shadow:0 0 40px var(--glow);animation:float 9s ease-in-out infinite reverse}
+.moon::after{content:"";position:absolute;left:52%;top:50%;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.25);box-shadow:-24px -14px 0 -4px rgba(0,0,0,.2),6px 22px 0 -5px rgba(0,0,0,.2)}
+.ringp{position:absolute;left:-14%;bottom:2%;width:110px;height:110px;animation:float 11s ease-in-out infinite}
+.ringp::before{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ddd,#555 65%,#111)}
+.ringp::after{content:"";position:absolute;left:-12%;right:-12%;top:40%;bottom:40%;border:2px solid rgba(255,255,255,.75);border-radius:50%;transform:rotate(-18deg)}
+:root[data-theme="light"] .moon,:root[data-theme="light"] .ringp{filter:invert(1)}
+.hero h1{background:linear-gradient(180deg,var(--fg) 30%,var(--mut));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:34ch}
+.btn.pri{box-shadow:0 0 28px var(--glow)}
+.tabs a[aria-current="page"]{box-shadow:0 0 18px var(--glow)}
+@media (prefers-reduced-motion:reduce){.neb i,.planet .orb,.moon,.ringp{animation:none}}
+@media(max-width:760px){.moon{width:52px;height:52px}.ringp{width:80px;height:80px}}
+/* AUREX icon system: rounded-square backgrounds, readable on mouse and mobile */
+.ic,.bi,.card-ico,.tabs .ti{width:20px;height:20px;display:inline-grid;place-items:center;flex:0 0 auto}
+.bi,.card-ico{padding:7px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--card) 80%,var(--fg)));color:var(--inv);box-shadow:0 6px 18px var(--glow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.btn .bi{width:18px;height:18px;padding:3px;border:0;box-shadow:none;background:transparent;color:currentColor}
+.card-ico{margin-bottom:4px}
+.tabs a{display:inline-flex;align-items:center;gap:7px}
+
+
+:root{--disp:"Chakra Petch","Anuphan",system-ui,sans-serif;--tech:"Orbitron","Chakra Petch",sans-serif}
+h1,h2,h3,.tabs a,.btn,.pill,.brand,.stats b,.row b,.tl b{font-family:var(--disp)}
+.brand{font-family:var(--tech);font-weight:800;letter-spacing:.06em;font-size:.95rem}
+.stats b{font-family:var(--tech);font-weight:800;letter-spacing:.04em}
+.hero h1{font-weight:700;letter-spacing:-.01em;line-height:1.12}
+h2{font-weight:700;letter-spacing:0}
+.tabs a{font-weight:500;letter-spacing:.02em}
+.btn{letter-spacing:.03em;border-radius:6px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn:not(.pri){border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--fg),var(--line) 60%,var(--fg)) border-box}
+.pill{font-family:var(--disp);border-radius:6px}
+/* grid floor */
+#home{position:relative}
+.floor{position:absolute;left:-30vw;right:-30vw;bottom:0;height:300px;pointer-events:none;overflow:hidden;perspective:340px;
+ -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.floor i{position:absolute;inset:-100% 0 0;transform:rotateX(62deg);transform-origin:50% 100%;
+ background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 64px);animation:fl 5s linear infinite}
+@keyframes fl{to{background-position:0 64px,0 64px}}
+.hero,.stats,.feat{position:relative;z-index:1}
+/* HUD ring + scanner */
+.hud{position:absolute;left:50%;top:50%;width:104%;height:104%;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.hud circle{fill:none;stroke:var(--fg);transform-origin:50% 50%}
+.hud .t1{stroke-width:7;stroke-dasharray:1 11.1;opacity:.35;animation:spin 80s linear infinite}
+.hud .t2{stroke-width:1;stroke-dasharray:60 28 4 28;opacity:.5;animation:spin 40s linear infinite reverse}
+.hud .t3{stroke-width:1;opacity:.18}
+.logo::after{content:"";position:absolute;left:6%;right:6%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--fg),transparent);box-shadow:0 0 18px 2px var(--glow);opacity:0;animation:scan 6s ease-in-out infinite 1s}
+@keyframes scan{0%{top:6%;opacity:0}10%,80%{opacity:.9}90%,100%{top:94%;opacity:0}}
+/* HUD corners on cards/code */
+.card,.code,.stats{position:relative;border-radius:4px}
+.card::before,.code::before{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;border-left:2px solid var(--fg);border-top:2px solid var(--fg);transition:.25s}
+.card::after,.code::after{content:"";position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transition:.25s}
+.card:hover::before,.card:hover::after{width:100%;height:100%;opacity:.35}
+.card:hover{box-shadow:0 0 30px var(--glow)}
+.code-h{font-family:"JetBrains Mono",monospace}
+pre::after{content:"";display:inline-block;width:8px;height:1em;margin-left:4px;background:var(--fg);vertical-align:text-bottom;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats div{position:relative}
+.stats div::before{content:"";position:absolute;left:50%;top:0;width:28px;height:2px;margin-left:-14px;background:var(--fg)}
+.tl div::before{border-radius:0;transform:rotate(45deg)}
+.dot{box-shadow:0 0 8px var(--fg)}.dot.off{box-shadow:none}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+/* rounded-square cards with the same pointer interaction on mouse and touch */
+.card{border-radius:18px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .18s ease,border-color .2s,box-shadow .2s}
+.card:hover{--lift:-4px}
+@media(max-width:760px){.card{border-radius:16px}.grid{gap:14px}}
+
+:root[data-theme="light"] body::after{display:none}
+@media (prefers-reduced-motion:reduce){.floor i,.hud circle,.logo::after,pre::after{animation:none}}
+
+.dc{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--fg);text-decoration:none;font:600 .86rem var(--disp);letter-spacing:.03em;transition:.2s}
+.dc svg{width:18px;height:18px}.dc:hover{background:var(--fg);color:var(--inv)}
+@media(max-width:760px){.dc span{display:none}.dc{padding:0 9px}}
+.srch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.srch input{flex:1;min-width:200px;height:42px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--fg);font:inherit;font-size:.95rem}
+.srch input:focus{outline:none;border-color:var(--fg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips i{font-style:normal;font-size:.76rem;padding:2px 10px;border:1px solid var(--line);border-radius:4px;color:var(--mut)}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;border:1px solid var(--line);display:block;background:var(--card)}
+.thumb.ph{display:flex;align-items:center;justify-content:center;font:700 1.6rem var(--disp);color:var(--mut);letter-spacing:.05em}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font:600 .74rem var(--disp);padding:2px 10px;border-radius:4px;border:1px solid var(--fg);white-space:nowrap}
+.badge.off{border-color:var(--mut);color:var(--mut)}
+.risk{font-size:.8rem;color:var(--mut)}
+.join{margin-top:36px;padding:28px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-radius:4px;background:color-mix(in srgb,var(--card) 70%,transparent);position:relative;z-index:1}
+.join h3{font:700 1.2rem var(--disp)}.join p{color:var(--mut);font-size:.92rem}
+footer a{margin-left:14px}
+
+.dot.upd{background:none;border:1px solid var(--fg);animation:blink 1.2s steps(2) infinite}
+.dot.soon{background:none;border:1px dashed var(--fg);box-shadow:none}
+.dot.off{background:none;border:1px solid var(--mut);box-shadow:none}
+.badge.upd{animation:blink 1.6s steps(2) infinite}
+.badge.soon{border-style:dashed}
+.badge.off{border-color:var(--mut);color:var(--mut)}
+
+/* ===== Losting maker ===== */
+[hidden]{display:none!important}
+.lsbox{padding:22px;margin-bottom:0}
+.lsbox .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lsbox .pills{margin-bottom:18px}
+.ls-drop{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:22px 16px;margin-bottom:12px;border:1px dashed var(--line);border-radius:4px;color:var(--mut);font-size:.92rem;cursor:pointer;transition:.2s}
+.ls-drop .ic{width:26px;height:26px;color:var(--fg)}
+.ls-drop:hover,.ls-drop.over{border-color:var(--fg);color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.lsbox textarea,.lsbox input{width:100%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--fg);border-radius:6px;padding:12px 14px;font:.85rem/1.6 "JetBrains Mono",ui-monospace,monospace;margin-bottom:12px;outline:0;transition:border-color .2s,box-shadow .2s}
+.lsbox textarea:focus,.lsbox input:focus{border-color:var(--fg);box-shadow:0 0 0 3px var(--glow)}
+#ls-code{height:220px;resize:vertical}
+#ls-res{height:90px;resize:none}
+.ls-note{color:var(--mut);font-size:.82rem;margin:-2px 0 16px}
+.ls-note a{text-underline-offset:3px}
+.ls-go{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px}
+.ls-go:disabled{opacity:.5;cursor:wait}
+#ls-msg{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.88rem;margin-top:12px;text-align:center}
+#ls-msg:empty{display:none}
+#ls-out{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.ls-lab{display:flex;align-items:center;gap:8px;font:600 .95rem var(--disp);margin-bottom:12px}
+.ls-row{display:flex;gap:8px;flex-wrap:wrap}
+.ls-row .btn{flex:1;min-width:150px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ===== polish ===== */
+:root{--mut:#9b9b9b;--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme="light"]{--mut:#5f5f5f}
+::selection{background:var(--fg);color:var(--inv)}
+html{scroll-behavior:smooth}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+body::after{opacity:.22}
+.page{padding-bottom:96px}
+/* nav */
+.bar{box-shadow:0 14px 40px -20px rgba(0,0,0,.9),inset 0 1px 0 color-mix(in srgb,var(--fg) 12%,transparent)}
+.tabs a{border-radius:6px}
+.tabs a[aria-current="page"]{box-shadow:0 0 22px var(--glow)}
+/* hero */
+.hero h1{font-size:clamp(2.6rem,7vw,4.7rem);letter-spacing:-.03em}
+.hero p{font-size:1.04rem;line-height:1.8}
+.btn{transition:transform .25s var(--ease),box-shadow .25s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri:hover{box-shadow:0 0 44px var(--glow),0 10px 26px -10px var(--glow)}
+.btn:not(.pri):hover{background:var(--fg);color:var(--inv)}
+.stats{background:linear-gradient(180deg,color-mix(in srgb,var(--fg) 7%,transparent),transparent),color-mix(in srgb,var(--card) 70%,transparent)}
+.stats div{padding:28px 20px}
+.stats b{font-size:2.3rem}
+/* headings */
+.head h2{display:flex;align-items:center;gap:12px}
+.head h2::before{content:"";width:4px;height:1.1em;background:var(--fg);box-shadow:0 0 16px var(--glow)}
+.head .sub{margin-top:4px}
+/* cards */
+.card{padding:22px;gap:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--fg) 7%,transparent),transparent 45%),color-mix(in srgb,var(--card) 70%,transparent);transition:transform .35s var(--ease),border-color .2s,box-shadow .35s}
+.card:hover{transform:translateY(-4px)}
+.grid .card{animation:in .5s var(--ease) both}
+.thumb{filter:grayscale(.92) contrast(1.06);transition:filter .45s}
+.card:hover .thumb{filter:none}
+.pill{transition:.2s}.pill:hover{color:var(--fg);border-color:var(--fg)}
+.srch input:focus{box-shadow:0 0 0 3px var(--glow)}
+/* code + list */
+.code-h{background:color-mix(in srgb,var(--fg) 5%,transparent)}
+pre{padding:22px 20px}
+.row{padding:18px 6px;transition:background .25s,padding .25s}
+.row:hover{background:color-mix(in srgb,var(--fg) 5%,transparent);padding-inline:14px}
+.join{background:linear-gradient(120deg,color-mix(in srgb,var(--fg) 9%,transparent),transparent 60%),color-mix(in srgb,var(--card) 70%,transparent)}
+footer{text-align:center;padding:38px 0}footer a{text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){.grid .card,.btn,.card{transition:none;animation:none}}
+
+/* ===== รูปเกมเป็นสีจริง + สีสถานะ ===== */
+.thumb,.card:hover .thumb{filter:none}
+:root{--ok:#22c55e;--upd:#f59e0b;--soon:#38bdf8;--bad:#ef4444}
+:root[data-theme="light"]{--ok:#16a34a;--upd:#d97706;--soon:#0284c7;--bad:#dc2626}
+.badge{--c:var(--ok);color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.badge.upd{--c:var(--upd)}.badge.soon{--c:var(--soon)}.badge.off{--c:var(--bad)}
+.dot{--c:var(--ok);background:var(--c);box-shadow:0 0 9px var(--c)}
+.dot.upd{--c:var(--upd);background:var(--c);border:0;box-shadow:0 0 9px var(--c)}
+.dot.soon{--c:var(--soon);background:none;border:1px dashed var(--c);box-shadow:none}
+.dot.off{--c:var(--bad);background:var(--c);border:0;box-shadow:0 0 9px var(--c)}
+
+/* ===== แท็บสไตล์แถบลอย: ไอคอนบน ตัวหนังสือล่าง ปุ่มที่เลือกนูนขึ้น ===== */
+:root{--pill:linear-gradient(180deg,color-mix(in srgb,var(--fg) 9%,transparent),color-mix(in srgb,var(--fg) 2%,transparent)),color-mix(in srgb,var(--bg) 84%,transparent)}
+.top{top:calc(env(safe-area-inset-top,0px) - 2px)}
+.bar{height:auto;padding:0 4px;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:10px;align-items:flex-end}
+.bar>.brand,.bar>.dc,.bar>.tbtn{height:56px;border:1px solid var(--line);border-radius:99px;background:var(--pill);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--fg) 12%,transparent);display:flex;align-items:center;justify-content:center}
+.bar>.brand{width:56px;padding:0}.bar>.tbtn{width:56px;padding:0}.bar>.dc{padding:0 16px}
+.tabs{position:relative;display:block;flex:1;min-width:0;padding:0;overflow:visible}
+.tabs::before{content:"";position:absolute;left:0;right:0;top:28px;bottom:0;border:1px solid var(--line);border-radius:99px;background:var(--pill);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px -20px rgba(0,0,0,.9),inset 0 1px 0 color-mix(in srgb,var(--fg) 12%,transparent)}
+.tin{position:relative;display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:28px 18px 0}
+.tin::-webkit-scrollbar{display:none}
+.tabs a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:1 0 auto;min-width:76px;height:56px;padding:0 8px;border-radius:0;background:none;color:var(--mut);font-size:.72rem;letter-spacing:.01em;font-weight:500}
+.tabs a:hover{color:var(--fg)}
+.ti{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;transition:transform .3s var(--ease)}
+.tlb{position:relative;z-index:1}
+.tabs a[aria-current="page"]{background:none;box-shadow:none;color:var(--fg);font-weight:600}
+.tabs a[aria-current="page"] .ti{transform:translateY(-3px);filter:drop-shadow(0 0 6px var(--glow))}
+.tabs a[aria-current="page"] .tlb{transform:translateY(-3px)}
+.tabs a[aria-current="page"]::after{content:"";position:absolute;z-index:1;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--fg);box-shadow:0 0 8px var(--fg)}
+@media(max-width:640px){.tabs a{min-width:70px}.bar{gap:6px}.bar>.dc{padding:0 14px}}
+
+/* ===== รอบ 2: ส่วนนูนวาดด้วย SVG + ปรับแถบให้หรูขึ้น ===== */
+.hl{display:none;position:absolute;z-index:0;left:50%;top:-18px;width:104px;height:74px;margin-left:-52px;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 7px var(--glow))}
+.tabs a[aria-current="page"] .hl{display:block}
+.hl .b{fill:var(--bg)}.hl .f{fill:url(#hlf)}.hl .s{fill:none;stroke:url(#hls);stroke-width:1.6;stroke-linecap:round}
+#hlf stop,#hls stop{stop-color:var(--fg)}
+.bar>.brand{width:auto;padding:0 18px}
+.bar>.tbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs::before{box-shadow:0 18px 44px -18px rgba(0,0,0,.95),0 0 0 1px color-mix(in srgb,var(--fg) 3%,transparent),inset 0 1px 0 color-mix(in srgb,var(--fg) 16%,transparent),inset 0 -14px 24px -18px color-mix(in srgb,var(--fg) 10%,transparent)}
+.tabs a{font-size:.74rem;transition:color .25s}
+.tabs a:hover .ti{transform:translateY(-2px)}
+.tabs a[aria-current="page"] .ti{transform:translateY(-4px) scale(1.08)}
+.tabs a[aria-current="page"] .tlb{transform:translateY(-4px)}
+.tabs a[aria-current="page"]::after{bottom:4px}
+
+/* ===== รอบ 3: แก้แท็บล้นจอ + ส่วนนูนไม่เป็นกล่อง ===== */
+.tin{padding-inline:12px;gap:0}
+.tabs a{min-width:62px;padding:0 4px;font-size:.72rem}
+@media(max-width:1180px){.bar>.brand span{display:none}.bar>.brand{width:56px;padding:0}}
+@media(max-width:640px){.tabs a{min-width:64px}}
+
+.hl .b{fill:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+#hlf stop{stop-opacity:0}
+
+/* ===== แอนิเมชันเปลี่ยนแท็บ ===== */
+.tin>.hl{display:block;left:0;top:10px;margin:0;opacity:0}
+.tin>.hl.on{opacity:1}
+.tin>.hl.mv{transition:transform .55s cubic-bezier(.34,1.35,.5,1)}
+.tabs a .tlb{transition:transform .4s var(--ease),color .25s}
+.tabs a[aria-current="page"] .ti{animation:tabpop .55s var(--ease)}
+.tabs a[aria-current="page"]::after{animation:dotin .45s var(--ease) .12s both}
+@keyframes tabpop{0%{transform:translateY(2px) scale(.85)}60%{transform:translateY(-7px) scale(1.14)}100%{transform:translateY(-4px) scale(1.08)}}
+@keyframes dotin{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pgin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.page.on>*{animation:pgin .55s var(--ease) both}
+.page.on>*:nth-child(2){animation-delay:.06s}.page.on>*:nth-child(3){animation-delay:.12s}.page.on>*:nth-child(4){animation-delay:.18s}.page.on>*:nth-child(n+5){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.tin>.hl.mv,.tabs a .tlb{transition:none}.tabs a .ti,.tabs a::after,.page.on>*{animation:none}}
+
+/* ===== AUREX Hub V3: blue-black edition ===== */
+:root{--bg:#030812;--fg:#eaf7ff;--mut:#8da7bb;--line:#16324a;--card:#071321;--inv:#030812;--glow:rgba(0,177,255,.28);--blue:#12a9ff;--blue2:#0068ff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#edf8ff;--fg:#061827;--mut:#4b6b82;--line:#b9dff3;--card:#f7fcff;--inv:#edf8ff;--glow:rgba(0,125,220,.18);--blue:#007dcc;--blue2:#0056c7;color-scheme:light}
+body{background:radial-gradient(circle at 15% 0%,rgba(0,153,255,.14),transparent 34%),radial-gradient(circle at 90% 70%,rgba(0,70,255,.12),transparent 32%),var(--bg)}
+.top{border-color:color-mix(in srgb,var(--blue) 35%,var(--line));background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.brand .mk{background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 0 22px var(--glow)}
+.tabs a[aria-current="page"],.btn.pri{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-color:transparent;box-shadow:0 0 24px var(--glow)}
+.btn:not(.pri){border-color:var(--blue);color:var(--fg)}
+.btn:hover{border-color:var(--blue);box-shadow:0 0 18px var(--glow);transform:translateY(-2px)}
+.hero h1{background:linear-gradient(180deg,#fff 20%,var(--blue));-webkit-background-clip:text;background-clip:text}
+.logo img{filter:drop-shadow(0 0 4px var(--blue)) drop-shadow(0 0 28px var(--glow))}
+.card,.code,.stats{border-color:color-mix(in srgb,var(--blue) 34%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--card) 92%,var(--blue) 8%),var(--card))}
+.card:hover{border-color:var(--blue);box-shadow:0 0 30px var(--glow)}
+.card-ico,.bi{border-color:color-mix(in srgb,var(--blue) 60%,var(--line));background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}
+.notice{margin-top:14px;border-left:3px solid var(--blue)}
+.stats b{color:var(--blue)}
+.tl div::before,.stats div::before{background:var(--blue)}
+
+/* ===== Script Store UI ===== */
+:root{--bg:#f7f8fa;--fg:#17191d;--mut:#8b9099;--line:#e8ebf0;--card:#fff;--inv:#fff;--glow:rgba(67,139,255,.18);--blue:#438bff;--blue2:#6ca5ff;color-scheme:light}
+body{background:radial-gradient(circle at 10% 0%,rgba(67,139,255,.12),transparent 30%),radial-gradient(circle at 90% 20%,rgba(172,213,255,.14),transparent 32%),var(--bg);font-family:"Inter","Anuphan",system-ui,sans-serif;color:var(--fg)}
+.top{top:12px;background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(18px);box-shadow:0 8px 30px rgba(26,42,68,.06)}
+.bar{height:62px}.brand .mk{background:var(--blue);border-radius:12px}.tabs a{border-radius:12px;color:var(--mut)}.tabs a[aria-current="page"]{background:#eaf2ff;color:var(--blue);box-shadow:none}.tbtn{border-radius:12px;color:var(--fg);border-color:var(--line)}
+.page{padding:76px 0 84px}.hero.store-hero{min-height:520px;grid-template-columns:1.15fr .85fr;gap:50px}.hero-copy{text-align:left}.eyebrow{display:inline-block;color:var(--blue);font-size:.76rem;font-weight:800;letter-spacing:.16em;margin-bottom:12px}.hero h1{font-size:clamp(3rem,7vw,5.7rem);line-height:1.02;color:var(--fg);background:none;-webkit-text-fill-color:initial}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{color:var(--mut);max-width:42ch;font-size:1.05rem}.logo{max-width:390px}.logo img{filter:drop-shadow(0 12px 30px rgba(67,139,255,.22))}.hud{opacity:.35}.store-search{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto 18px;padding:7px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.86);box-shadow:0 12px 34px rgba(32,57,90,.08)}.store-search span{font-size:1.6rem;color:var(--blue)}.store-search input{width:100%;border:0;outline:0;background:transparent;padding:12px 0;font:inherit;color:var(--fg);font-size:1rem}.category-strip{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 30px}.category-strip a,.category-card{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:14px;padding:10px 15px;color:var(--fg);box-shadow:0 5px 18px rgba(32,57,90,.05);transition:.2s}.category-strip a:hover,.category-card:hover{border-color:#b8d2ff;transform:translateY(-3px);box-shadow:0 12px 24px rgba(67,139,255,.12)}.category-strip span,.category-icon{color:var(--blue);font-size:1.15rem}.stats{border-radius:18px;background:rgba(255,255,255,.7);border-color:var(--line)}.card,.code,.stats{border-radius:18px;background:rgba(255,255,255,.88);border-color:var(--line);box-shadow:0 10px 30px rgba(32,57,90,.06);backdrop-filter:blur(10px)}.card::before,.card::after,.code::before,.code::after{display:none}.card:hover{border-color:#b8d2ff;box-shadow:0 16px 36px rgba(67,139,255,.13)}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.thumb{width:100%;height:160px;object-fit:cover;border-radius:14px;background:#edf4ff}.gh{gap:10px}.card-actions{display:flex;gap:8px;margin-top:8px}.card-actions .btn{flex:1;padding:9px 10px;font-size:.82rem}.btn{border-radius:12px;clip-path:none;padding:11px 18px;border-color:var(--line)}.btn.pri{background:var(--blue);box-shadow:0 8px 20px rgba(67,139,255,.22)}.btn:not(.pri){background:#fff;border:1px solid var(--line)}.btn:hover{transform:translateY(-2px);border-color:#b8d2ff}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.category-card{display:flex;flex-direction:column;align-items:flex-start;padding:24px;gap:8px}.category-card small{color:var(--mut)}.category-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf2ff;font-size:1.5rem}.about-panel{display:flex;align-items:center;gap:24px;padding:28px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 35px rgba(32,57,90,.07)}.about-mark{display:grid;place-items:center;flex:0 0 72px;height:72px;border-radius:18px;background:linear-gradient(135deg,var(--blue),#7ab4ff);color:#fff;font-size:2rem;font-weight:800}.about-panel p{color:var(--mut);max-width:65ch;margin:6px 0 18px}.join{border:1px solid var(--line);border-radius:18px;background:#fff}.footer,footer{background:transparent;border-color:var(--line)}
+@media(max-width:800px){.hero.store-hero{grid-template-columns:1fr;text-align:center;gap:10px}.hero-copy{text-align:center}.hero p{margin-inline:auto}.logo{order:-1;max-width:260px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr}.tabs a{padding:7px 10px;font-size:.78rem}.dc span{display:none}.about-panel{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="neb" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="top"><div class="wrap bar">
+ <a class="brand" href="#home"><i class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i><span>AUREX Hub</span></a>
+ <nav class="tabs" id="tabs"></nav>
+ <a class="dc" href="https://discord.gg/NsU58CVye" target="_blank" rel="noopener" aria-label="เข้า Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A17 17 0 0 0 16 3.1l-.5 1a15.7 15.7 0 0 0-5 0l-.5-1a17 17 0 0 0-4.3 1.3C2.5 8.5 1.8 12.5 2.1 16.4a17 17 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.700-.8l.4-.3a12 12 0 0 0 10.4 0l.4.3c-.5.3-1.100.6-1.700.8l1.100 1.800a17 17 0 0 0 5.200-2.600c.4-4.500-.700-8.500-3.200-12zM8.700 14.100c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2zm6.600 0c-1 0-1.800-.9-1.800-2s.8-2 1.800-2 1.800.9 1.800 2-.8 2-1.800 2z"/></svg><span>Discord</span></a>
+ <button class="tbtn" id="theme" type="button" aria-label="สลับโหมดขาว/ดำ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="ls-i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+ <symbol id="ls-i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol>
+ <symbol id="ls-i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+ <symbol id="ls-i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="ls-i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+ <symbol id="ls-i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+</defs></svg>
+<main class="wrap">
+ <section class="page" id="home">
+  <div class="floor" aria-hidden="true"><i></i></div>
+  <div class="hero store-hero">
+   <div class="hero-copy"><span class="eyebrow">AUREX HUB SCRIPT STORE</span><h1>สคริปต์ดี ๆ<br><em>เริ่มต้นที่นี่</em></h1><p>รวมสคริปต์ที่ทดลองแล้ว พร้อมรายละเอียดและสถานะให้เลือกใช้งานง่ายในที่เดียว</p>
+    <div class="cta"><a class="btn pri" href="#games"><span class="bi">⌕</span>ดูสคริปต์ทั้งหมด</a><a class="btn" href="https://discord.gg/NsU58CVye" target="_blank" rel="noopener"><span class="bi">◌</span>เข้า Discord</a></div>
+   </div>
+   <div class="logo" aria-label="โลโก้ AUREX Hub"><svg class="hud" viewBox="0 0 200 200" aria-hidden="true"><circle class="t1" cx="100" cy="100" r="96"/><circle class="t2" cx="100" cy="100" r="90"/><circle class="t3" cx="100" cy="100" r="82"/></svg><img alt="AUREX Hub" src="https://i.postimg.cc/qzGnNm2J/file-0000000023cc9211abcc775aec938802.png"></div>
+  </div>
+  <div class="store-search"><span>⌕</span><input id="home-search" type="search" placeholder="ค้นหาสคริปต์ที่ต้องการ..." aria-label="ค้นหาสคริปต์ที่ต้องการ"></div>
+  <div class="category-strip"><a href="#games"><span>✦</span>รวมทุกแมพ</a><a href="#games"><span>◈</span>ใช้งานได้</a><a href="#losting"><span>⌘</span>เครื่องมือ Lua</a><a href="#more"><span>＋</span>หมวดหมู่ทั้งหมด</a></div>
+  <div class="stats"><div><b id="n-maps">0</b><span>เกมใหม่</span></div><div><b id="n-scripts">0</b><span>สคริปต์</span></div><div><b id="n-ex">0</b><span>เนื้อหาอื่น</span></div></div>
+  <div class="join"><div><h3>เข้ามาคุยกันใน Discord</h3><p>รับข่าวสาร แจ้งปัญหา และขอความช่วยเหลือได้ที่นี่</p></div><a class="btn pri" href="https://discord.gg/NsU58CVye" target="_blank" rel="noopener">เข้าร่วมเซิร์ฟเวอร์</a></div>
+  <div class="feat">
+   <div class="card"><span class="card-ico">▶</span><h3>เริ่มต้นใช้งาน</h3><p>เลือกเกม เปิดหน้ารับสคริปต์ แล้วทำตามขั้นตอนได้ทันที</p></div>
+   <div class="card"><span class="card-ico">↻</span><h3>รับข่าวสารอัปเดต</h3><p>ติดตามเกมใหม่ สคริปต์ใหม่ และประกาศจาก AUREX Hub</p></div>
+   <div class="card"><span class="card-ico">⌘</span><h3>ย่อและดูแล Lua</h3><p>ใช้เครื่องมือย่อสคริปต์ และหลีกเลี่ยงการใส่ token หรือข้อมูลส่วนตัว</p></div>
+  </div>
+  <div class="card notice"><span class="card-ico">!</span><h3>รายละเอียดและความปลอดภัย</h3><p>สคริปต์ของเราทดลองก่อนนำมาแจกจ่าย</p><p>สคริปต์ของเราปลอดภัย บางทีอาจมีการใช้ไม่ได้ เพราะว่าทางเราตอนนี้กำลังอัปเดต</p></div>
+ </section>
+
+ <section class="page" id="games">
+  <div class="head"><div><h2>สคริปต์ทั้งหมด</h2><p class="sub">เลือกสคริปต์ที่ต้องการจาก Script Store</p></div></div>
+  <div class="srch"><input id="games-q" type="search" placeholder="ค้นหา" aria-label="ค้นหา"><div class="pills" id="games-pills"></div></div>
+  <div class="grid" id="games-grid"></div>
+ </section>
+
+ <section class="page" id="get">
+  <div class="head"><div><h2>รับสคริปต์</h2><p class="sub" id="ver"></p></div>
+   <div class="cta"><button class="btn pri" id="copy" type="button">คัดลอกโค้ด</button><button class="btn" id="dl" type="button">ดาวน์โหลดไฟล์</button></div></div>
+  <div class="code"><div class="code-h"><span><i></i><i></i><i></i><span id="fname"></span></span><span>อัปเดตจากเซิร์ฟเวอร์</span></div><pre id="code"></pre></div>
+ </section>
+
+ <section class="page" id="more">
+  <div class="head"><div><h2>หมวดหมู่</h2><p class="sub">เลือกหมวดหมู่เพื่อเริ่มต้นใช้งาน</p></div></div>
+  <div class="category-grid" id="more-grid"><a class="category-card" href="#games"><span class="category-icon">✦</span><b>สคริปต์รวมทุกแมพ</b><small>รวมเครื่องมือสำหรับหลายเกม</small></a><a class="category-card" href="#games"><span class="category-icon">✓</span><b>พร้อมใช้งาน</b><small>รายการที่สถานะใช้งานได้</small></a><a class="category-card" href="#losting"><span class="category-icon">⌘</span><b>เครื่องมือ Lua</b><small>ย่อและจัดการโค้ด Lua</small></a></div>
+ </section>
+
+ <section class="page" id="about">
+  <div class="head"><div><h2>เกี่ยวกับเรา</h2><p class="sub">พื้นที่รวมสคริปต์ที่ใช้งานง่ายและโปร่งใส</p></div></div>
+  <div class="about-panel"><div class="about-mark">A</div><div><h3>AUREX Hub</h3><p>เราทดลองสคริปต์ก่อนนำมาแจกจ่าย พร้อมบอกสถานะและรายละเอียดให้ผู้ใช้ตัดสินใจได้ง่าย หากบางรายการใช้งานไม่ได้ อาจเป็นช่วงที่ทีมกำลังอัปเดต</p><a class="btn pri" href="https://discord.gg/NsU58CVye" target="_blank" rel="noopener">ติดต่อ Discord</a></div></div>
+ </section>
+
+ <section class="page" id="losting">
+  <div class="head"><div><h2>ย่อสคริปต์</h2><p class="sub">ย่อสคริป Lua ให้เหลือบรรทัดเดียว ด้วย Pastefy</p></div></div>
+  <div class="code lsbox">
+   <div class="pills" id="ls-modes"><button class="pill" type="button" data-m="code" aria-pressed="true">วางโค้ด</button><button class="pill" type="button" data-m="link" aria-pressed="false">มีลิ้ง Pastefy แล้ว</button></div>
+   <div id="ls-pCode">
+    <label class="ls-drop" id="ls-drop"><svg class="ic" aria-hidden="true"><use href="#ls-i-upload"/></svg><span id="ls-fname">กดเลือกไฟล์ .lua / .txt หรือลากมาวางตรงนี้</span><input type="file" id="ls-file" accept=".lua,.txt" hidden></label>
+    <textarea id="ls-code" spellcheck="false" placeholder='print("Hello World")' aria-label="โค้ด Lua"></textarea>
+    <input id="ls-title" placeholder="ชื่อสคริป (ไม่ใส่ก็ได้)" aria-label="ชื่อสคริป">
+    <input id="ls-key" type="password" placeholder="Pastefy API Key (ถ้ามี)" aria-label="Pastefy API Key">
+    <p class="ls-note">ขอ key ได้ที่ <a href="https://pastefy.app/apikeys" target="_blank" rel="noopener">pastefy.app/apikeys</a><br>ใครมีลิ้งจะอ่านโค้ดได้ อย่าใส่ token หรือ webhook ส่วนตัว</p>
+   </div>
+   <div id="ls-pLink" hidden><input id="ls-link" placeholder="https://pastefy.app/xxxxxxxx" aria-label="ลิ้ง Pastefy"></div>
+   <button class="btn pri ls-go" id="ls-go" type="button"><svg class="ic" aria-hidden="true"><use href="#ls-i-bolt"/></svg>ย่อเป็น Losting</button>
+   <p id="ls-msg" role="alert"></p>
+   <div id="ls-out" hidden>
+    <div class="ls-lab"><svg class="ic" aria-hidden="true"><use href="#ls-i-check"/></svg>พร้อมใช้งานแล้ว</div>
+    <textarea id="ls-res" readonly aria-label="ผลลัพธ์ Losting"></textarea>
+    <div class="ls-row"><button class="btn" type="button" id="ls-c1"><svg class="ic" aria-hidden="true"><use href="#ls-i-copy"/></svg>คัดลอก Losting</button><button class="btn" type="button" id="ls-c2"><svg class="ic" aria-hidden="true"><use href="#ls-i-link"/></svg>คัดลอกลิ้ง Raw</button></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">@K Hub · <a href="https://discord.gg/NsU58CVye" target="_blank" rel="noopener">Discord</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== แก้ตรงนี้ได้เลย ===== */
+/* สถานะ st ใช้ได้ 4 แบบ: "ใช้งานได้" "กำลังอัพเดต" "ปิดปรับปรุง" "กำลังมา" */
+var CONFIG={"version":"v4.0.0","filename":"aurex.lua","loader":"loadstring(game:HttpGet(\"https://raw.githubusercontent.com/sz7154957-alt/Kuhub/refs/heads/main/Khub\"))()"};
+var GAMES=[];
+var MAPS=[];
+var SCRIPTS=[
+ {name:"รวมทุกแมพ", st:"ใช้งานได้", risk:"ต่ำ", features:["หลายแมพ","อัปเดตต่อเนื่อง"], img:"https://i.postimg.cc/qzGnNm2J/file-0000000023cc9211abcc775aec938802.png", desc:"สคริปต์รวมสำหรับหลายแมพ", code:'loadstring(game:HttpGet("https://raw.githubusercontent.com/sz7154957-alt/Kuhub/refs/heads/main/Khub"))()'}
+];
+
+/* ========================== */
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var ST=["ใช้งานได้","กำลังอัพเดต","ปิดปรับปรุง","กำลังมา"],SC={"ใช้งานได้":"","กำลังอัพเดต":" upd","ปิดปรับปรุง":" off","กำลังมา":" soon"};
+function stOf(m){return m.st||(m.on===false?"ปิดปรับปรุง":"ใช้งานได้")}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1600)}
+function copy(t){var f=function(){var a=el("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("คัดลอกแล้ว")}catch(e){toast("คัดลอกไม่สำเร็จ")}a.remove()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("คัดลอกแล้ว")}).catch(f);else f()}
+/* sparkle shapes */
+document.querySelectorAll(".sp").forEach(function(s){s.innerHTML='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.8 7 3.2 10.2 12 12-8.8 1.8-11.2 5-12 12-.8-7-3.2-10.2-12-12C8.8 10.2 11.2 7 12 0z"/></svg>'});
+/* starfield */
+(function(){var c=document.getElementById("sky"),x=c.getContext("2d"),S=[],W,H,sh=[],mx=0,my=0,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function size(){var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);S=[];var n=Math.round(W*H/2600);for(var i=0;i<n;i++){var z=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,z:z,r:.3+z*1.3,p:Math.random()*6.28,s:.5+Math.random()*1.5})}}
+size();addEventListener("resize",size);
+addEventListener("pointermove",function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5},{passive:true});
+function col(){return document.documentElement.dataset.theme==="light"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme:light)").matches)?"0,0,0":"255,255,255"}
+function f(t){var k=col();x.clearRect(0,0,W,H);var sy=scrollY;
+ S.forEach(function(s){var px=s.x-mx*s.z*30,py=((s.y-sy*s.z*.12)%H+H)%H-my*s.z*30;var a=still?.7:.25+.75*Math.abs(Math.sin(t/1000*s.s+s.p))*s.z+.15;x.fillStyle="rgba("+k+","+Math.min(a,1)+")";x.beginPath();x.arc(px,py,s.r,0,6.28);x.fill()});
+ if(!still){if(Math.random()<.006)sh.push({x:Math.random()*W,y:Math.random()*H*.5,l:0});
+  sh=sh.filter(function(m){m.l+=1;var X=m.x+m.l*9,Y=m.y+m.l*4.5;var g=x.createLinearGradient(X,Y,X-90,Y-45);g.addColorStop(0,"rgba("+k+",.9)");g.addColorStop(1,"rgba("+k+",0)");x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(X,Y);x.lineTo(X-90,Y-45);x.stroke();return m.l<70});
+  requestAnimationFrame(f)}}
+requestAnimationFrame(f);if(still)addEventListener("scroll",function(){requestAnimationFrame(f)},{passive:true});
+})();
+/* pointer tilt: same effect for mouse, stylus and touch, including dynamic game cards */
+(function(){
+ function cardOf(e){return e.target.closest&&e.target.closest(".card")}
+ document.addEventListener("pointermove",function(e){var card=cardOf(e);if(!card)return;var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty("--ry",(x*5).toFixed(2)+"deg");card.style.setProperty("--rx",(-y*5).toFixed(2)+"deg")},{passive:true});
+ document.addEventListener("pointerout",function(e){var card=cardOf(e);if(card&&!card.contains(e.relatedTarget)){card.style.setProperty("--rx","0deg");card.style.setProperty("--ry","0deg")}}, {passive:true});
+})();
+/* tabs / router */
+var TABS=[["home","หน้าหลัก"],["games","สคริปต์ทั้งหมด"],["more","หมวดหมู่"],["about","เกี่ยวกับเรา"]];
+var TI={home:"M4 11l8-7 8 7M6 10v9a1 1 0 0 0 1 1h3v-5h4v5h3a1 1 0 0 0 1-1v-9",games:"M8 8h8a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.8A3 3 0 0 1 3 14v-1a5 5 0 0 1 5-5zM8 11v3M6.5 12.5h3M16.5 11.5h.01M18 13.5h.01",get:"M12 4v11M7 11l5 5 5-5M5 20h14",more:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",about:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16v.01",losting:"M13 3L5 13.5h6L10 21l8-10.5h-6z"};
+document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hlf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-opacity=".09"/><stop offset=".6" stop-opacity="0"/></linearGradient><linearGradient id="hls" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="104" y2="0"><stop offset="0" stop-opacity="0"/><stop offset=".16" stop-opacity=".85"/><stop offset=".5" stop-opacity="1"/><stop offset=".84" stop-opacity=".85"/><stop offset="1" stop-opacity="0"/></linearGradient></defs></svg>');var tin=el("div","tin");$("tabs").appendChild(tin);
+tin.insertAdjacentHTML("afterbegin",'<svg class="hl" viewBox="0 0 104 74" aria-hidden="true"><path class="b" d="M0 18H10C22 18 24 2 38 2H66C80 2 82 18 94 18H104V22H0Z"/><path class="f" d="M0 18H10C22 18 24 2 38 2H66C80 2 82 18 94 18H104V22H0Z"/><path class="s" d="M0 18H10C22 18 24 2 38 2H66C80 2 82 18 94 18H104"/></svg>');var hill=tin.firstChild;
+function moveHill(){var a=document.querySelector('.tabs a[aria-current="page"]');if(!a)return;hill.style.transform="translateX("+(a.offsetLeft+a.offsetWidth/2-52)+"px)";hill.classList.add("on")}
+TABS.forEach(function(t){var a=el("a","");a.href="#"+t[0];a.dataset.id=t[0];
+ a.innerHTML='<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="'+TI[t[0]]+'"/></svg>';
+ a.appendChild(el("span","tlb",t[1]));tin.appendChild(a)});
+function route(){var id=location.hash.slice(1);if(!TABS.some(function(t){return t[0]===id}))id="home";
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===id)});
+ document.querySelectorAll(".tabs a").forEach(function(a){if(a.dataset.id===id){a.setAttribute("aria-current","page");a.scrollIntoView({inline:"center",block:"nearest"})}else a.removeAttribute("aria-current")});
+ moveHill();scrollTo(0,0)}
+addEventListener("hashchange",route);addEventListener("resize",moveHill);route();
+requestAnimationFrame(function(){requestAnimationFrame(function(){hill.classList.add("mv")})});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveHill);
+/* theme */
+try{var th=localStorage.getItem("sl_theme");if(th)root.dataset.theme=th}catch(e){}
+$("theme").onclick=function(){var c=root.dataset.theme||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"),n=c==="dark"?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("sl_theme",n)}catch(e){}};
+/* loader */
+$("ver").textContent="เวอร์ชัน "+CONFIG.version;$("fname").textContent=CONFIG.filename;$("code").textContent=CONFIG.loader;
+$("copy").onclick=function(){copy(CONFIG.loader)};
+$("dl").onclick=function(){try{var a=el("a");a.href=URL.createObjectURL(new Blob([CONFIG.loader],{type:"text/plain"}));a.download=CONFIG.filename;a.click();toast("ดาวน์โหลดแล้ว")}catch(e){toast("ดาวน์โหลดไม่สำเร็จ")}};
+/* cards */
+function cards(box,list,msg,btn){if(!list.length){box.appendChild(el("div","empty",msg));return}
+ list.forEach(function(s){var c=el("div","card");c.append(el("span","card-ico","✦"),el("h3","",s.name),el("p","",s.desc||""));
+  if(btn){var b=el("button","btn","คัดลอกสคริปต์");b.type="button";b.onclick=function(){copy(s.code)};c.appendChild(b)}box.appendChild(c)})}
+function board(id,list,none,rows){var f="ทั้งหมด",q=$(id+"-q"),box=$(id+"-grid"),pl=$(id+"-pills");
+ function draw(){box.innerHTML="";pl.innerHTML="";var s=q.value.trim().toLowerCase();
+  ["ทั้งหมด"].concat(ST).forEach(function(n){var b=el("button","pill",n);b.type="button";b.setAttribute("aria-pressed",n===f);b.onclick=function(){f=n;draw()};pl.appendChild(b)});
+  var L=list.filter(function(m){return (!s||m.name.toLowerCase().indexOf(s)>-1)&&(f==="ทั้งหมด"||stOf(m)===f)});
+  if(!L.length){box.appendChild(el("div","empty",list.length?"ไม่พบรายการที่ค้นหา":none));return}
+  L.forEach(function(m){
+   if(rows){var r=el("div","row"),sp=el("span"),d=el("i","dot"+SC[stOf(m)]);sp.append(d,stOf(m)+(m.note?" · "+m.note:""));r.append(el("b","",m.name),sp);box.appendChild(r);return}
+   var c=el("div","card"),h=el("div","gh");
+   if(m.img!==undefined){var ph=function(){var d=el("div","thumb ph",m.name.replace(/\(.*\)/,"").trim().split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase());return d};
+    if(m.img){var im=el("img","thumb");im.src=m.img;im.alt=m.name;im.loading="lazy";im.referrerPolicy="no-referrer";im.onerror=function(){im.replaceWith(ph())};c.appendChild(im)}else c.appendChild(ph())}
+   h.append(el("span","card-ico","✦"),el("h3","",m.name),el("span","badge"+SC[stOf(m)],stOf(m)));c.appendChild(h);
+   if(m.risk)c.appendChild(el("div","risk","ความเสี่ยง: "+m.risk));
+   var ch=el("div","chips");(m.features||[]).forEach(function(x){ch.appendChild(el("i","",x))});c.appendChild(ch);
+   if(m.desc)c.appendChild(el("p","",m.desc));
+   if(m.code){var actions=el("div","card-actions"),detail=el("a","btn","ดูรายละเอียด");detail.href="#get";detail.onclick=function(){$("code").textContent=m.code;$("fname").textContent=m.name;$("ver").textContent="เวอร์ชัน "+CONFIG.version+" · "+stOf(m)};var b=el("button","btn pri","รับสคริปต์");b.type="button";b.onclick=function(){copy(m.code)};actions.append(detail,b);c.appendChild(actions)}box.appendChild(c)})}
+ q.oninput=draw;draw()}
+board("games",SCRIPTS,"ยังไม่มีสคริปต์ กำลังจะเพิ่มเร็ว ๆ นี้",false);
+var hs=$("home-search");if(hs)hs.oninput=function(){location.hash="#games";var q=$("games-q");q.value=hs.value;q.dispatchEvent(new Event("input"))};
+
+$("n-maps").textContent=SCRIPTS.length;$("n-scripts").textContent=SCRIPTS.length;$("n-ex").textContent=SCRIPTS.length;
+	/* losting maker */
+(function(){
+var mode="code",raw="";
+function ico(n){return '<svg class="ic" aria-hidden="true"><use href="#ls-i-'+n+'"/></svg>'}
+function say(t,err){var m=$("ls-msg");m.innerHTML="";if(!t)return;if(err)m.insertAdjacentHTML("beforeend",ico("alert"));m.appendChild(el("span","",t))}
+[].forEach.call(document.querySelectorAll("#ls-modes .pill"),function(b){b.onclick=function(){
+ mode=b.dataset.m;[].forEach.call(document.querySelectorAll("#ls-modes .pill"),function(x){x.setAttribute("aria-pressed",x===b)});
+ $("ls-pCode").hidden=mode!=="code";$("ls-pLink").hidden=mode!=="link";$("ls-out").hidden=true;say("")}});
+function loadFile(f){if(!f)return;$("ls-out").hidden=true;say("");
+ if(!/\.(lua|txt)$/i.test(f.name)){say("รองรับแค่ไฟล์ .lua กับ .txt นะ",1);return}
+ f.text().then(function(t){$("ls-code").value=t;$("ls-title").value=f.name;$("ls-fname").textContent=f.name+" ("+(f.size/1024).toFixed(1)+" KB) · กดเพื่อเปลี่ยนไฟล์"}).catch(function(){say("อ่านไฟล์ไม่ได้ ลองใหม่อีกที",1)})}
+$("ls-file").onchange=function(e){loadFile(e.target.files[0]);e.target.value=""};
+var dz=$("ls-drop");
+dz.ondragover=function(e){e.preventDefault();dz.classList.add("over")};
+dz.ondragleave=function(){dz.classList.remove("over")};
+dz.ondrop=function(e){e.preventDefault();dz.classList.remove("over");loadFile(e.dataTransfer.files[0])};
+function parse(s){s=s.trim();if(!/^https?:\/\//i.test(s))s="https://"+s;var u;try{u=new URL(s)}catch(e){return null}
+ if(u.protocol!=="https:"&&u.protocol!=="http:")return null;if(u.hostname!=="pastefy.app")return null;
+ var m=u.pathname.match(/^\/(?:api\/v2\/paste\/)?([A-Za-z0-9]+)(?:\/raw)?\/?$/);return m?"https://pastefy.app/"+m[1]+"/raw":null}
+async function upload(){
+ var content=$("ls-code").value;if(!content.trim())throw Error("ใส่โค้ดก่อนนะ");
+ var h={"Content-Type":"application/json"},k=$("ls-key").value.trim();if(k)h.Authorization="Bearer "+k;var r;
+ try{r=await fetch("https://pastefy.app/api/v2/paste",{method:"POST",headers:h,body:JSON.stringify({title:$("ls-title").value||"script.lua",content:content,visibility:"UNLISTED",type:"PASTE"})})}
+ catch(e){throw Error('ต่อ Pastefy ไม่ได้ (เน็ตหรือ CORS) ลองอัปเองที่ pastefy.app แล้วใช้แท็บ "มีลิ้ง Pastefy แล้ว"')}
+ if(!r.ok)throw Error(r.status==401||r.status==403?"Pastefy ไม่อนุญาต ลองใส่ / เช็ก API Key":"Pastefy error "+r.status);
+ var d=await r.json(),p=d.paste||d;if(!p.id)throw Error("Pastefy ไม่ส่ง ID กลับมา");return "https://pastefy.app/"+p.id+"/raw"}
+$("ls-go").onclick=async function(){say("");$("ls-out").hidden=true;$("ls-go").disabled=true;
+ try{raw=mode==="code"?await upload():parse($("ls-link").value);if(!raw)throw Error("ลิ้ง Pastefy ไม่ถูกต้อง");
+  $("ls-res").value='loadstring(game:HttpGet("'+raw+'"))()';$("ls-out").hidden=false}
+ catch(e){say(e.message,1)}
+ $("ls-go").disabled=false};
+$("ls-c1").onclick=function(){copy($("ls-res").value)};
+$("ls-c2").onclick=function(){copy(raw)};
+})();
+})();
+</script>
+
+<style>
+/* AUREX Hub CMS: hidden admin entry at /admin */
+#aurex-admin-root{display:none;position:fixed;inset:0;z-index:100;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(18px);overflow:auto;padding:28px 16px}
+#aurex-admin-root.on{display:block}
+.a-admin{max-width:1100px;margin:0 auto;border:1px solid var(--line);background:var(--card);padding:24px;border-radius:10px;box-shadow:0 18px 80px #000}
+.a-admin-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.a-admin-head h2{margin:0}.a-admin-kicker{color:var(--mut);font-size:.85rem}.a-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.a-admin-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(320px,1.15fr);gap:18px}
+.a-admin-card{border:1px solid var(--line);padding:18px;border-radius:8px;background:color-mix(in srgb,var(--fg) 3%,transparent)}
+.a-admin-card h3{margin-bottom:12px}.a-admin label{display:block;color:var(--mut);font-size:.84rem;margin:11px 0 5px}.a-admin input,.a-admin textarea,.a-admin select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:5px;padding:10px 12px;font:inherit}.a-admin textarea{min-height:86px;resize:vertical}.a-admin .btn{margin-top:12px}.a-admin-login{max-width:420px;margin:12vh auto}.a-admin-msg{min-height:24px;margin-top:10px;color:var(--mut);font-size:.88rem}.a-admin-msg.err{color:#f87171}.a-admin-msg.ok{color:#4ade80}
+.a-admin-list{display:grid;gap:8px;max-height:600px;overflow:auto}.a-item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px;border-radius:6px}.a-item strong{display:block}.a-item small{color:var(--mut)}.a-item button{border:1px solid var(--line);background:none;color:var(--fg);border-radius:4px;padding:5px 8px;cursor:pointer}.a-item button:hover{border-color:var(--fg)}
+@media(max-width:760px){#aurex-admin-root{padding:12px 8px}.a-admin{padding:16px}.a-admin-grid{grid-template-columns:1fr}.a-admin-head{flex-direction:column}.a-admin-actions{width:100%}}
+</style>
+<div id="aurex-admin-root" aria-hidden="true">
+  <div class="a-admin" id="a-admin-login-view">
+    <div class="a-admin-login">
+      <div class="a-admin-kicker">AUREX HUB / PRIVATE CONSOLE</div>
+      <h2>เข้าสู่ระบบ Admin</h2>
+      <p class="sub">หน้านี้ไม่แสดงบนเมนูสาธารณะ และอนุญาตเพียงหนึ่งเซสชัน</p>
+      <form id="a-admin-login-form">
+        <label for="a-admin-user">ชื่อผู้ใช้</label><input id="a-admin-user" autocomplete="username" required>
+        <label for="a-admin-pass">รหัสผ่าน</label><input id="a-admin-pass" type="password" autocomplete="current-password" required>
+        <button class="btn pri" type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <div class="a-admin-msg" id="a-admin-login-msg" role="status"></div>
+    </div>
+  </div>
+  <div class="a-admin" id="a-admin-panel-view" hidden>
+    <div class="a-admin-head"><div><div class="a-admin-kicker">AUREX HUB / CMS</div><h2>แผงจัดการเว็บไซต์</h2><p class="sub">จัดการเกมใหม่ สคริปต์ โลโก้ และโปรแกรมจากไฟล์นี้</p></div><div class="a-admin-actions"><button class="btn" id="a-admin-refresh" type="button">รีเฟรช</button><button class="btn" id="a-admin-logout" type="button">ออกจากระบบ</button></div></div>
+    <div class="a-admin-grid">
+      <div class="a-admin-card"><h3 id="a-admin-form-title">เพิ่มเนื้อหา</h3><form id="a-admin-content-form"><input id="a-admin-id" type="hidden"><label for="a-admin-type">ประเภท</label><select id="a-admin-type"><option value="script">สคริปต์</option><option value="logo">โลโก้</option><option value="program">โปรแกรม</option><option value="game">เกม</option></select><label for="a-admin-name">ชื่อ</label><input id="a-admin-name" required maxlength="160"><label for="a-admin-description">รายละเอียด</label><textarea id="a-admin-description"></textarea><label for="a-admin-image">ลิงก์รูป/โลโก้ หรือ Data URL</label><input id="a-admin-image" type="url" placeholder="https://..."><label for="a-admin-file">หรือเลือกไฟล์โลโก้จากเครื่อง</label><input id="a-admin-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="a-admin-code">โค้ดสคริปต์</label><textarea id="a-admin-code" placeholder="ใส่โค้ดที่ต้องการให้ปุ่มคัดลอก"></textarea><label for="a-admin-url">ลิงก์โปรแกรม/ปลายทาง</label><input id="a-admin-url" type="url" placeholder="https://..."><label for="a-admin-status">สถานะ</label><select id="a-admin-status"><option>ใช้งานได้</option><option>กำลังอัพเดต</option><option>ปิดปรับปรุง</option><option>กำลังมา</option></select><div class="a-admin-actions"><button class="btn pri" type="submit">บันทึก</button><button class="btn" id="a-admin-clear" type="button">ล้างฟอร์ม</button></div></form><div class="a-admin-msg" id="a-admin-content-msg"></div></div>
+      <div class="a-admin-card"><h3>รายการในฐานข้อมูล</h3><div class="a-admin-list" id="a-admin-list"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  /* Standalone mode: this file works by itself with no server or database. */
+  var root=document.getElementById('aurex-admin-root'), loginView=document.getElementById('a-admin-login-view'), panelView=document.getElementById('a-admin-panel-view');
+  var loginMsg=document.getElementById('a-admin-login-msg'), contentMsg=document.getElementById('a-admin-content-msg'), list=document.getElementById('a-admin-list');
+  var STORE='aurex_hub_cms_v1', LOCK='aurex_hub_admin_lock_v1', USER='ad', PASS='0960127718', isAdminPath=location.pathname==='/admin'||new URLSearchParams(location.search).get('admin')==='1'||location.hash==='#admin';
+  function read(){try{return JSON.parse(localStorage.getItem(STORE)||'[]').filter(function(x){return x.type!=='map'})}catch(e){return []}}
+  function write(items){localStorage.setItem(STORE,JSON.stringify(items))}
+  function session(){try{return JSON.parse(sessionStorage.getItem('aurex_admin_session')||'null')}catch(e){return null}}
+  function activeLock(){try{return JSON.parse(localStorage.getItem(LOCK)||'null')}catch(e){return null}}
+  function localApi(path,opts){
+    opts=opts||{};var method=opts.method||'GET', body=opts.body?JSON.parse(opts.body):{};
+    return new Promise(function(resolve,reject){
+      var current=session(), lock=activeLock(), now=Date.now();
+      if(lock&&lock.expires<=now){localStorage.removeItem(LOCK);lock=null}
+      if(path==='/api/admin/me')return resolve({ok:true,authenticated:!!(current&&lock&&current.token===lock.token),admin:current?{username:USER}:null});
+      if(path==='/api/admin/login'&&method==='POST'){
+        if(body.username!==USER||body.password!==PASS)return reject(Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'));
+        if(lock)return reject(Error('มี Admin คนอื่นกำลังใช้งานอยู่ กรุณาออกจากระบบเดิมก่อน'));
+        var token=String(Date.now())+'-'+Math.random().toString(36).slice(2);sessionStorage.setItem('aurex_admin_session',JSON.stringify({token:token}));localStorage.setItem(LOCK,JSON.stringify({token:token,expires:now+43200000}));return resolve({ok:true,admin:{username:USER}});
+      }
+      if(path==='/api/admin/logout'){if(current&&lock&&current.token===lock.token)localStorage.removeItem(LOCK);sessionStorage.removeItem('aurex_admin_session');return resolve({ok:true})}
+      if(path.indexOf('/api/admin/content')===0){if(!(current&&lock&&current.token===lock.token))return reject(Error('กรุณาเข้าสู่ระบบ Admin ก่อน'));var idMatch=path.match(/\/([0-9]+)$/), id=idMatch?Number(idMatch[1]):null, items=read();
+        if(method==='GET')return resolve({ok:true,items:items});
+        if(method==='POST'){body.id=Date.now();body.created_at=new Date().toISOString();body.updated_at=body.created_at;items.unshift(body);write(items);return resolve({ok:true,id:body.id})}
+        if(method==='PUT'&&id){var pos=items.findIndex(function(x){return Number(x.id)===id});if(pos<0)return reject(Error('ไม่พบรายการ'));body.id=id;body.updated_at=new Date().toISOString();items[pos]=Object.assign({},items[pos],body);write(items);return resolve({ok:true})}
+        if(method==='DELETE'&&id){write(items.filter(function(x){return Number(x.id)!==id}));return resolve({ok:true})}
+      }
+      if(path==='/api/public/content'){return resolve({ok:true,items:read()})}
+      reject(Error('ไม่พบคำสั่ง'));
+    });
+  }
+  function api(path,opts){return localApi(path,opts)}
+  function showAdmin(){root.classList.add('on');root.setAttribute('aria-hidden','false');checkMe()}
+  function msg(el,text,error){el.textContent=text||'';el.className='a-admin-msg'+(error?' err':' ok')}
+  function checkMe(){api('/api/admin/me').then(function(d){if(d.authenticated){loginView.hidden=true;panelView.hidden=false;loadItems()}else{loginView.hidden=false;panelView.hidden=true}}).catch(function(){loginView.hidden=false;panelView.hidden=true})}
+  function loadItems(){api('/api/admin/content').then(function(d){list.innerHTML='';if(!d.items.length){list.innerHTML='<div class="sub">ยังไม่มีข้อมูลที่เพิ่มจาก Admin</div>';return}d.items.forEach(function(item){var row=document.createElement('div');row.className='a-item';var info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=item.name;small.textContent=item.type+' · '+item.status;info.append(strong,small);var actions=document.createElement('div'),edit=document.createElement('button'),del=document.createElement('button');edit.type='button';edit.textContent='แก้ไข';edit.onclick=function(){fillForm(item)};del.type='button';del.textContent='ลบ';del.onclick=function(){if(confirm('ลบ '+item.name+' หรือไม่?'))api('/api/admin/content/'+item.id,{method:'DELETE'}).then(function(){loadItems();loadPublicContent()}).catch(function(e){msg(contentMsg,e.message,true)})};actions.append(edit,del);row.append(info,actions);list.append(row)})}).catch(function(e){msg(contentMsg,e.message,true)})}
+  function fillForm(item){document.getElementById('a-admin-id').value=item.id;document.getElementById('a-admin-type').value=item.type;document.getElementById('a-admin-name').value=item.name||'';document.getElementById('a-admin-description').value=item.description||'';document.getElementById('a-admin-image').value=(item.image_url&&item.image_url.indexOf('data:')!==0?item.image_url:'')||'';document.getElementById('a-admin-code').value=item.code||'';document.getElementById('a-admin-url').value=item.target_url||'';document.getElementById('a-admin-status').value=item.status||'ใช้งานได้';document.getElementById('a-admin-form-title').textContent='แก้ไขเนื้อหา'}
+  function clearForm(){document.getElementById('a-admin-content-form').reset();document.getElementById('a-admin-id').value='';document.getElementById('a-admin-form-title').textContent='เพิ่มเนื้อหา'}
+  document.getElementById('a-admin-login-form').onsubmit=function(e){e.preventDefault();msg(loginMsg,'กำลังตรวจสอบ...');api('/api/admin/login',{method:'POST',body:JSON.stringify({username:document.getElementById('a-admin-user').value,password:document.getElementById('a-admin-pass').value})}).then(function(){document.getElementById('a-admin-pass').value='';checkMe()}).catch(function(e){msg(loginMsg,e.message,true)})};
+  document.getElementById('a-admin-content-form').onsubmit=function(e){e.preventDefault();var id=document.getElementById('a-admin-id').value,file=document.getElementById('a-admin-file').files[0],save=function(image){var data={type:document.getElementById('a-admin-type').value,name:document.getElementById('a-admin-name').value,description:document.getElementById('a-admin-description').value,image_url:image,code:document.getElementById('a-admin-code').value,target_url:document.getElementById('a-admin-url').value,status:document.getElementById('a-admin-status').value};api('/api/admin/content'+(id?'/'+id:''),{method:id?'PUT':'POST',body:JSON.stringify(data)}).then(function(){msg(contentMsg,'บันทึกแล้ว');clearForm();loadItems();loadPublicContent()}).catch(function(e){msg(contentMsg,e.message,true)})};if(file){if(file.size>3200000){msg(contentMsg,'ไฟล์ใหญ่เกิน 3.2 MB',true);return}var reader=new FileReader();reader.onload=function(){save(reader.result)};reader.onerror=function(){msg(contentMsg,'อ่านไฟล์โลโก้ไม่ได้',true)};reader.readAsDataURL(file)}else save(document.getElementById('a-admin-image').value)};
+  document.getElementById('a-admin-clear').onclick=clearForm;document.getElementById('a-admin-refresh').onclick=loadItems;document.getElementById('a-admin-logout').onclick=function(){api('/api/admin/logout',{method:'POST'}).then(checkMe)};
+  function addDynamicCard(container,item){if(!container)return;var card=document.createElement('div');card.className='card';var h=document.createElement('div');h.className='gh';var title=document.createElement('h3');title.textContent=item.name;var badge=document.createElement('span');badge.className='badge';badge.textContent=item.status||'ใช้งานได้';h.append(title,badge);card.append(h);if(item.image_url){var im=document.createElement('img');im.className='thumb';im.src=item.image_url;im.alt=item.name;im.loading='lazy';card.append(im)}if(item.description){var p=document.createElement('p');p.textContent=item.description;card.append(p)}if(item.code){var b=document.createElement('button');b.className='btn';b.type='button';b.textContent='คัดลอกสคริปต์';b.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(item.code)};card.append(b)}if(item.target_url){var a=document.createElement('a');a.className='btn';a.href=item.target_url;a.target='_blank';a.rel='noopener';a.textContent='เปิดลิงก์';card.append(a)}container.append(card)}
+  function loadPublicContent(){if(isAdminPath)return;api('/api/public/content').then(function(d){var items=d.items||[];items.filter(function(x){return x.type==='logo'&&x.image_url}).slice(0,1).forEach(function(x){document.querySelectorAll('.logo img').forEach(function(im){im.src=x.image_url;im.alt=x.name})});items.filter(function(x){return x.type==='script'||x.type==='program'}).forEach(function(x){addDynamicCard(document.getElementById('more-grid'),x)})}).catch(function(){})}
+  if(isAdminPath)showAdmin();else loadPublicContent();
+})();
+</script>
+</body>
+</html>
